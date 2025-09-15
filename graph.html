@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor Analytics Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #2c3e50;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: #34495e;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 20px;
+        }
+
+        .tab {
+            padding: 10px 25px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .tab:hover {
+            background: #2980b9;
+            transform: translateY(-1px);
+        }
+
+        .status-icons {
+            display: flex;
+            gap: 15px;
+            color: white;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            background: #27ae60;
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .icon.battery::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 4px;
+            width: 14px;
+            height: 8px;
+            background: white;
+            border-radius: 1px;
+        }
+
+        .icon.battery::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            right: 2px;
+            width: 2px;
+            height: 4px;
+            background: #27ae60;
+            border-radius: 0 1px 1px 0;
+        }
+
+        .icon.wifi::before {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 
+                -6px -3px 0 white,
+                6px -3px 0 white,
+                -10px -7px 0 white,
+                10px -7px 0 white;
+        }
+
+        .icon.bluetooth::before {
+            content: 'B';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+            background: #ecf0f1;
+            min-height: 600px;
+        }
+
+        .analytics-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .analytics-header h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr auto;
+            gap: 30px;
+            height: 500px;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .chart-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .chart-title {
+            font-size: 16px;
+            color: #34495e;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            height: 200px;
+            margin-top: 20px;
+        }
+
+        .bar {
+            width: 60px;
+            background: linear-gradient(to top, #27ae60, #2ecc71);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .bar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .bar::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .pie-chart {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .pie-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #34495e;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+
+        .gauge-container {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gauge {
+            width: 200px;
+            height: 100px;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .gauge-bg {
+            width: 200px;
+            height: 100px;
+            border: 20px solid #ecf0f1;
+            border-bottom: none;
+            border-radius: 200px 200px 0 0;
+            position: relative;
+        }
+
+        .gauge-fill {
+            width: 200px;
+            height: 100px;
+            border: 20px solid #e74c3c;
+            border-bottom: none;
+            border-radius: 200px 200px 0 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%);
+            animation: gaugeAnimation 2s ease-out;
+        }
+
+        @keyframes gaugeAnimation {
+            from { clip-path: polygon(0 0, 0% 0, 0% 100%, 0 100%); }
+            to { clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%); }
+        }
+
+        .performance-indicator {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .performance-label {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #27ae60;
+            color: white;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            
+            .dashboard {
+                margin: 10px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <div class="nav-tabs">
+                <button class="tab active">Log Table</button>
+                <button class="tab">Graphs</button>
+            </div>
+            <div class="status-icons">
+                <div class="icon battery"></div>
+                <div class="icon wifi"></div>
+                <div class="icon bluetooth"></div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="analytics-header">
+                <h1>Sensor Analytics</h1>
+            </div>
+            
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">Location Analysis</div>
+                    <div class="performance-indicator">
+                        <div class="performance-label">Location Performance</div>
+                    </div>
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 75%" data-label="Lab A">
+                            <div class="bar-value">75</div>
+                        </div>
+                        <div class="bar" style="height: 85%" data-label="Lab B">
+                            <div class="bar-value">85</div>
+                        </div>
+                        <div class="bar" style="height: 65%" data-label="Lab C">
+                            <div class="bar-value">65</div>
+                        </div>
+                        <div class="bar" style="height: 90%" data-label="Lab D">
+                            <div class="bar-value">90</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-title">Polymer Distribution</div>
+                    <div class="pie-chart">
+                        <svg width="180" height="180" viewBox="0 0 180 180">
+                            <circle cx="90" cy="90" r="80" fill="#e91e63" stroke="white" stroke-width="2" 
+                                    stroke-dasharray="125.6 251.2" stroke-dashoffset="0" transform="rotate(-90 90 90)"/>
+                            <circle cx="90" cy="90" r="80" fill="#2196f3" stroke="white" stroke-width="2" 
+                                    stroke-dasharray="157 251.2" stroke-dashoffset="-125.6" transform="rotate(-90 90 90)"/>
+                            <circle cx="90" cy="90" r="80" fill="#ff9800" stroke="white" stroke-width="2" 
+                                    stroke-dasharray="68.6 251.2" stroke-dashoffset="-282.6" transform="rotate(-90 90 90)"/>
+                        </svg>
+                    </div>
+                    <div class="pie-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #e91e63;"></div>
+                            <span>Polymer A</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #2196f3;"></div>
+                            <span>Polymer B</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ff9800;"></div>
+                            <span>Polymer C</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container gauge-container">
+                    <div>
+                        <div class="chart-title">Microplastic Level</div>
+                        <div class="gauge">
+                            <div class="gauge-bg">
+                                <div class="gauge-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Bar chart hover effects and animations
+        const bars = document.querySelectorAll('.bar');
+        bars.forEach(bar => {
+            bar.addEventListener('mouseenter', function() {
+                this.style.filter = 'brightness(1.2)';
+            });
+            
+            bar.addEventListener('mouseleave', function() {
+                this.style.filter = 'brightness(1)';
+            });
+        });
+
+        // Animate bars on page load
+        window.addEventListener('load', function() {
+            bars.forEach((bar, index) => {
+                setTimeout(() => {
+                    bar.style.animation = `slideUp 0.8s ease-out forwards`;
+                }, index * 200);
+            });
+        });
+
+        // Add slide up animation for bars
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideUp {
+                from {
+                    height: 0;
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Interactive gauge update
+        function updateGauge(percentage) {
+            const gaugeFill = document.querySelector('.gauge-fill');
+            const clipPath = `polygon(0 0, ${percentage}% 0, ${percentage}% 100%, 0 100%)`;
+            gaugeFill.style.clipPath = clipPath;
+        }
+
+        // Simulate real-time data updates
+        setInterval(() => {
+            const randomPercentage = Math.floor(Math.random() * 50) + 20;
+            updateGauge(randomPercentage);
+        }, 5000);
+    </script>
+</body>
+</html>

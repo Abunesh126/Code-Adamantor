@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor Log Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border: 3px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4a5568, #2d3748);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-tab {
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .nav-tab.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-tab:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .status-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .battery-icon {
+            width: 28px;
+            height: 16px;
+            border: 2px solid white;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .battery-icon::after {
+            content: '';
+            position: absolute;
+            right: -4px;
+            top: 4px;
+            width: 2px;
+            height: 6px;
+            background-color: white;
+            border-radius: 0 1px 1px 0;
+        }
+
+        .battery-level {
+            height: 100%;
+            width: 80%;
+            background-color: white;
+            border-radius: 1px;
+        }
+
+        .content {
+            padding: 30px;
+            background-color: #f8f9fa;
+            min-height: 400px;
+        }
+
+        .table-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .table-container {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #e2e8f0;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: #2d3748;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background-color: #f7fafc;
+        }
+
+        .value-positive {
+            color: #38a169;
+            font-weight: 500;
+        }
+
+        .add-row-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #4299e1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        .add-row-btn:hover {
+            background-color: #3182ce;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="nav-tabs">
+                <div class="nav-tab active" onclick="switchTab('log')">Log Table</div>
+                <div class="nav-tab" onclick="switchTab('graphs')">Graphs</div>
+            </div>
+            <div class="status-icons">
+                <div class="battery-icon">
+                    <div class="battery-level"></div>
+                </div>
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.07 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/>
+                </svg>
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M17.71 7.71L12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29z"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="content">
+            <div id="log-content">
+                <h2 class="table-title">Sensor Log Table</h2>
+                <div class="table-container">
+                    <table id="sensorTable">
+                        <thead>
+                            <tr>
+                                <th>S.no</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Value</th>
+                                <th>Percentage</th>
+                                <th>+Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>14-09-2025</td>
+                                <td>14:00</td>
+                                <td>Lab A</td>
+                                <td>45</td>
+                                <td>60%</td>
+                                <td class="value-positive">+10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button class="add-row-btn" onclick="addRow()">Add New Entry</button>
+            </div>
+
+            <div id="graphs-content" style="display: none;">
+                <h2 class="table-title">Graphs</h2>
+                <p style="text-align: center; color: #718096; font-size: 16px; margin-top: 100px;">
+                    Graph visualization will be displayed here
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let rowCount = 1;
+
+        function switchTab(tab) {
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Hide all content
+            document.getElementById('log-content').style.display = 'none';
+            document.getElementById('graphs-content').style.display = 'none';
+            
+            // Show selected content
+            if (tab === 'log') {
+                document.getElementById('log-content').style.display = 'block';
+            } else {
+                document.getElementById('graphs-content').style.display = 'block';
+            }
+        }
+
+        function addRow() {
+            rowCount++;
+            const table = document.getElementById('sensorTable').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+            
+            const currentDate = new Date();
+            const dateStr = currentDate.toLocaleDateString('en-GB');
+            const timeStr = currentDate.toTimeString().substring(0, 5);
+            
+            const randomValue = Math.floor(Math.random() * 100);
+            const randomPercentage = Math.floor(Math.random() * 100);
+            const randomPlusValue = Math.floor(Math.random() * 20) - 10;
+            const locations = ['Lab A', 'Lab B', 'Lab C', 'Lab D'];
+            const randomLocation = locations[Math.floor(Math.random() * locations.length)];
+            
+            newRow.innerHTML = `
+                <td>${rowCount}</td>
+                <td>${dateStr}</td>
+                <td>${timeStr}</td>
+                <td>${randomLocation}</td>
+                <td>${randomValue}</td>
+                <td>${randomPercentage}%</td>
+                <td class="${randomPlusValue >= 0 ? 'value-positive' : ''}">${randomPlusValue >= 0 ? '+' : ''}${randomPlusValue}</td>
+            `;
+        }
+    </script>
+</body>
+</html>
