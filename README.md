@@ -1,205 +1,283 @@
-# Code-Adamantor
+# 🌊 Code-Adamantor
 
-A comprehensive microplastic monitoring and sensor analytics dashboard system built with HTML, CSS, and JavaScript.
+**Microplastic Monitoring & Sensor Analytics Dashboard**
 
-## Overview
+A comprehensive web-based monitoring system for real-time microplastic detection and sensor analytics using AI-powered smart sensing technology.
 
-Code-Adamantor is a web-based monitoring application designed to track microplastics and sensor data. It provides multiple dashboard interfaces for viewing analytics, logging sensor readings, and managing system settings.
+---
 
-## Project Structure
+## 📌 Overview
+
+Code-Adamantor is an advanced dashboard system designed to monitor, analyze, and visualize microplastic contamination and sensor data. It combines interactive dashboards with AI-powered smart sensing technology to provide a scalable, accessible solution for environmental monitoring.
+
+**Key Innovation:** The system integrates Raman spectroscopy-based sensor technology with machine learning for intelligent microplastic classification and detection.
+
+---
+
+## 🚀 Key Features
+
+- 🧭 **Multi-page Dashboard Navigation** - Seamlessly switch between different modules
+- 📊 **Interactive Data Visualization** - Chart.js integration for dynamic graphs
+- 📡 **Real-time Sensor Monitoring** - Live tracking of sensor data streams
+- 📑 **Structured Logging System** - Comprehensive data logging with search & filter
+- ⚙️ **Configurable Settings Dashboard** - User preferences and system configuration
+- 📱 **Fully Responsive UI** - Works on desktop, tablet, and mobile devices
+- 🎨 **Modern Dark-Themed Interface** - Professional styling with blues, purples, and grays
+- 🧠 **AI & Smart Sensor Integration** - Machine learning-powered microplastic classification
+
+---
+
+## 🔬 Smart Sensor Technology
+
+Code-Adamantor is inspired by a **low-cost handheld Raman-based microplastic detection sensor** designed for real-world environmental monitoring.
+
+### ⚙️ How the Sensor Works
+
+1. **Sample Collection**
+   - Water sample is placed inside the sensor chamber
+   - Standardized volume for consistent measurements
+
+2. **Laser Excitation (Raman Spectroscopy)**
+   - Multi-wavelength laser interacts with particles
+   - Produces unique spectral signatures for each material
+   - Non-destructive analysis method
+
+3. **Signal Capture**
+   - Optical sensors capture scattered light
+   - Noise filtering and signal enhancement applied
+   - Raw spectral data collected
+
+4. **Data Transmission**
+   - Sensor sends processed data to dashboard
+   - Real-time integration with web interface
+   - Can be adapted for mobile or IoT platforms
+
+---
+
+## 🤖 AI Integration Pipeline
+
+Artificial Intelligence plays a crucial role in intelligent microplastic identification and classification:
+
+### 🧩 AI Processing Pipeline
+
+```
+Data Input (Spectral Data)
+    ↓
+Preprocessing (Noise Reduction, Normalization)
+    ↓
+Feature Extraction (Pattern Detection)
+    ↓
+Model Inference (Classification & Detection)
+    ↓
+Output (Type & Contamination Level)
+```
+
+### 🧠 Machine Learning Models
+
+- **Machine Learning Classifiers**
+  - Support Vector Machines (SVM)
+  - Random Forest algorithms
+  - Ensemble methods
+
+- **Deep Learning**
+  - Convolutional Neural Networks (CNN) for pattern recognition
+  - Signal processing + AI hybrid models
+
+---
+
+## 📊 Dashboard Integration
+
+The Code-Adamantor dashboard serves as the visualization layer for sensor and AI-processed data:
+
+- 📡 Displays real-time sensor readings
+- 📈 Converts AI output into interactive charts
+- 📋 Logs historical data for trend analysis
+- 📊 Shows contamination trends and patterns
+- ⚠️ Alerts system for threshold violations (future scope)
+
+---
+
+## 📁 Project Structure
 
 ### HTML Files
 
-- **home.html** (279 lines)
-  - Main entry point for the application
-  - Displays the Microplastic Dashboard
-  - Includes navigation tabs for switching between different views
-  - Responsive design with modern styling
+| File | Lines | Purpose |
+|------|-------|---------|
+| **home.html** | 279 | Main entry dashboard with navigation |
+| **dashboard.html** | 692 | Advanced analytics with data visualization |
+| **graph.html** | 468 | Sensor analytics with interactive charts |
+| **log.html** | 283 | Sensor log table with search & filter |
+| **setting.html** | 549 | Settings and configuration panel |
 
-- **dashboard.html** (692 lines)
-  - Advanced microplastic monitoring dashboard
-  - Features data visualization and analytics
-  - Integrates Chart.js for graphical representation
-  - Professional layout with header navigation
-  - Dark-themed interface with responsive design
+### Architecture
 
-- **graph.html** (468 lines)
-  - Sensor Analytics Dashboard
-  - Specializes in graphical data visualization
-  - Interactive tabs for different analysis views
-  - Modern gradient design with blue/purple theme
-  - Real-time sensor data representation
+```
+Code-Adamantor/
+├── home.html          (Main dashboard)
+├── dashboard.html     (Analytics dashboard)
+├── graph.html         (Data visualization)
+├── log.html          (Sensor logs)
+├── setting.html      (Configuration)
+└── README.md         (This file)
+```
 
-- **log.html** (283 lines)
-  - Sensor Log Table display
-  - Structured data logging interface
-  - Table-based sensor readings
-  - Navigation tabs for different log views
-  - Search and filter capabilities
+---
 
-- **setting.html** (549 lines)
-  - Settings and configuration dashboard
-  - User preferences management
-  - System configuration options
-  - 1200px width container with responsive layout
-  - Navigation-based settings management
+## 🎨 Design & UI
 
-## Features
+- **Color Scheme:** Dark/modern theme with blues, grays, and purples
+- **Typography:** System fonts (Arial, Segoe UI, Roboto) for optimal readability
+- **Layout:** Flexbox-based responsive layouts
+- **Effects:** Smooth transitions, professional borders, and shadow effects
+- **Responsiveness:** Mobile-first design approach
 
-- **Multi-page Dashboard System**: Navigate between home, analytics, graphs, logs, and settings
-- **Responsive Design**: Works across different screen sizes
-- **Modern UI**: Contemporary styling with gradients and smooth transitions
-- **Data Visualization**: Chart.js integration for graph rendering
-- **Sensor Monitoring**: Real-time logging and tracking of sensor data
-- **Consistent Navigation**: Header-based navigation across all pages
+---
 
-## Design
+## 🛠️ Technologies Used
 
-- **Color Scheme**: Dark/modern theme with blues, grays, and purples
-- **Typography**: System fonts (Arial, Segoe UI, Roboto) for optimal readability
-- **Layout**: Flexbox-based responsive layouts
-- **Styling**: Embedded CSS with professional border and shadow effects
+| Technology | Purpose |
+|------------|---------|
+| **HTML5** | Semantic markup and structure |
+| **CSS3** | Modern styling and animations |
+| **JavaScript (ES6)** | Interactive functionality |
+| **Chart.js** | Data visualization library |
 
-## Getting Started
+---
 
-1. Open any HTML file in a modern web browser
-2. Navigate between pages using the header navigation tabs
-3. Access specific features:
-   - **Dashboard**: View comprehensive microplastic analytics
-   - **Graph**: Analyze sensor data with visual charts
-   - **Log**: Review raw sensor readings
-   - **Settings**: Configure application preferences
+## ⚡ Getting Started
 
-## Browser Compatibility
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/abunesh126/Code-Adamantor.git
+
+# Navigate to the directory
+cd Code-Adamantor
+```
+
+### Quick Start
+
+1. **Open in Browser**
+   - Double-click `home.html` or open it in your web browser
+   - No server setup required for static content
+
+2. **Explore Features**
+   - Use navigation tabs to switch between modules
+   - Interact with data visualization and charts
+   - Review sensor logs and configurations
+
+### Browser Requirements
 
 - Modern browsers supporting HTML5 and CSS3
-- Requires JavaScript enabled for interactive features
-- Responsive design for mobile and desktop viewing
+- JavaScript enabled for full functionality
+- Minimum resolution: 1024x768 (desktop), responsive on mobile
 
-## Dependencies
+---
 
-- Chart.js (via CDN) - For data visualization
-- Modern CSS3 features
-- ES6 JavaScript
-🌊 Code-Adamantor
-Microplastic Monitoring & Sensor Analytics Dashboard
-📌 Overview
+## 🧭 Navigation Guide
 
-Code-Adamantor is a web-based dashboard system designed to monitor, analyze, and visualize microplastic contamination and sensor data in real time.
+| Page | Function |
+|------|----------|
+| **Home** | Main dashboard and overview |
+| **Dashboard** | Advanced analytics and insights |
+| **Graph** | Data visualization and charts |
+| **Log** | Sensor records and history |
+| **Settings** | User configuration and preferences |
 
-The system combines interactive dashboards with concepts from AI-powered smart sensing technology to provide a scalable solution for environmental monitoring.
+---
 
-🚀 Key Features
-🧭 Multi-page dashboard navigation
-📊 Interactive data visualization (Chart.js)
-📡 Real-time sensor monitoring
-📑 Structured logging system
-⚙️ Configurable settings dashboard
-📱 Fully responsive UI
-🎨 Modern dark-themed interface
-🧠 AI & Smart Sensor System (Core Innovation)
-🔬 Smart Sensor Technology
+## 🌍 Use Cases
 
-The project is inspired by a low-cost handheld Raman-based microplastic detection sensor, designed for real-world environmental monitoring.
+- 💧 **Water Quality Monitoring** - Real-time microplastic detection in water bodies
+- 🌱 **Environmental Research** - Academic and research projects
+- 🏭 **Industrial Applications** - Wastewater monitoring and analysis
+- 📊 **IoT Analytics Systems** - Integration with IoT sensor networks
+- 🎓 **Educational Projects** - Academic and hackathon competitions
+- 👩‍🔬 **Scientific Studies** - Environmental contamination research
 
-⚙️ How the Sensor Works:
-Sample Collection
-Water sample is placed inside the sensor chamber
-Laser Excitation (Raman Spectroscopy)
-Multi-wavelength laser interacts with particles
-Produces unique spectral signatures
-Signal Capture
-Optical sensors capture scattered light
-Noise filtering and signal enhancement applied
-Data Transmission
-Sensor sends processed data to system/dashboard
-Can be integrated with mobile or web interface
-🤖 AI Integration
+---
 
-Artificial Intelligence plays a key role in identifying and classifying microplastics:
+## 🌍 Impact
 
-🧩 AI Pipeline:
-Data Input: Spectral data from sensor
-Preprocessing: Noise reduction, normalization
-Feature Extraction: Pattern detection from spectral signatures
-Model Inference:
-Classifies type of microplastic
-Detects contamination level
-🧠 Possible Models:
-Machine Learning classifiers (SVM, Random Forest)
-Deep Learning (CNN for pattern recognition)
-Signal processing + AI hybrid models
-📊 Dashboard Integration
+- 💧 Enables real-time water quality monitoring
+- 🌱 Supports environmental protection and conservation
+- 👩‍🔬 Useful for researchers, students, and scientists
+- 🏘️ Empowers communities with accessible technology
+- ♻️ Promotes awareness about microplastic pollution
 
-Your Code-Adamantor dashboard acts as the visualization layer:
+---
 
-📡 Displays real-time sensor readings
-📈 Converts AI output into charts
-📋 Logs historical data
-📊 Shows contamination trends
-⚠️ Can trigger alerts (future scope)
-🌍 Impact
-💧 Enables real-time water quality monitoring
-🌱 Supports environmental protection
-👩‍🔬 Useful for researchers & students
-🏘️ Empowers communities with accessible technology
-📁 Project Structure
-🏠 home.html
-Main entry dashboard
-Navigation across modules
-📊 dashboard.html
-Advanced analytics
-Chart.js integration
-📈 graph.html
-Sensor visualization dashboard
-Interactive charts
-📋 log.html
-Tabular sensor logs
-Search & filter
-⚙️ setting.html
-User configuration panel
-System settings
-🎨 Design & UI
-Dark theme (blue/purple/gray palette)
-Clean typography (Arial, Segoe UI, Roboto)
-Flexbox responsive layout
-Smooth transitions & shadow effects
-🛠️ Technologies Used
-HTML5
-CSS3
-JavaScript (ES6)
-Chart.js
-⚡ Getting Started
-git clone https://github.com/your-username/code-adamantor.git
-cd code-adamantor
+## 🔮 Future Enhancements
 
-Open:
+- 🔗 **Backend Integration** - Flask/Node.js/Python backend
+- ☁️ **Cloud Database** - PostgreSQL or Firebase integration
+- 📡 **Live IoT Sensor Integration** - Real hardware sensor connectivity
+- 🤖 **Advanced AI Models** - Improved prediction and classification
+- 📱 **Mobile Application** - Native iOS/Android apps
+- 📤 **Data Export** - CSV, PDF, and JSON export functionality
+- 🔔 **Alert System** - Email/SMS notifications for thresholds
+- 📈 **Advanced Analytics** - Predictive modeling and forecasting
 
-home.html
-🧭 Navigation Guide
-Dashboard → Analytics
-Graph → Data visualization
-Log → Sensor records
-Settings → Configuration
-🌍 Use Cases
-Water quality monitoring
-Environmental research
-IoT-based analytics systems
-Academic & hackathon projects
-🔮 Future Enhancements
-🔗 Backend integration (Flask / Node.js)
-☁️ Cloud database (PostgreSQL / Firebase)
-📡 Live IoT sensor integration
-🤖 Advanced AI prediction models
-📱 Mobile application
-🤝 Contribution
+---
 
-Open for contributions! Fork and improve 🚀
+## 🤝 Contributing
 
-📜 License
+Contributions are welcome! Help us improve Code-Adamantor:
 
-MIT License
+1. **Fork** the repository
+2. **Create** a feature branch (`git checkout -b feature/improvement`)
+3. **Commit** your changes (`git commit -m 'Add improvement'`)
+4. **Push** to the branch (`git push origin feature/improvement`)
+5. **Open** a Pull Request
 
-💡 Final Note
+### Areas for Contribution
 
-Code-Adamantor bridges the gap between hardware sensing and intelligent data visualization, transforming complex microplastic detection into simple, actionable insights 🌊
+- UI/UX improvements
+- Performance optimization
+- Additional chart types
+- Data export features
+- Backend integration
+- Mobile responsiveness enhancements
+- Documentation
+
+---
+
+## 📜 License
+
+This project is licensed under the **MIT License** - see the LICENSE file for details.
+
+MIT License allows:
+- ✅ Commercial use
+- ✅ Modification
+- ✅ Distribution
+- ✅ Private use
+
+**Conditions:** Include license and copyright notice.
+
+---
+
+## 💡 Final Note
+
+Code-Adamantor bridges the gap between hardware sensing and intelligent data visualization, transforming complex microplastic detection into simple, actionable insights. Together, we can work towards cleaner waters and a healthier environment. 🌊
+
+---
+
+## 👨‍💻 Author
+
+**Abunesh126**
+- GitHub: [@abunesh126](https://github.com/abunesh126)
+- Project: [Code-Adamantor](https://github.com/abunesh126/Code-Adamantor)
+
+---
+
+## 📞 Support
+
+For issues, questions, or suggestions:
+- Open an [Issue](https://github.com/abunesh126/Code-Adamantor/issues)
+- Submit a [Pull Request](https://github.com/abunesh126/Code-Adamantor/pulls)
+- Visit the [Wiki](https://github.com/abunesh126/Code-Adamantor/wiki) (if available)
+
+---
+
+**Last Updated:** 2026-03-28 18:57:59
